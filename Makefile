@@ -20,14 +20,17 @@ COLOR_WHITE := \033[0m
 
 all: build up
 
-build: users check-users $(PASS_FILES) 
+build: secrets $(USER_FILES) $(PASS_FILES) check-users
 	@echo "${COLOUR_BLUE}Builiding images ${COLOR_WHITE}"
 	grep -qs $(HOST) /etc/hosts || (echo $(HOST) | sudo tee -a /etc/hosts)
 	cd && mkdir -p $(DIRS)
 	docker compose -f $(YML_FILE) build
 
-users: 
-	touch $(USER_FILES)
+secrets:
+	mkdir secrets
+
+$(USER_FILES): 
+	touch $@
 
 check-users:
 	@for f in $(USER_FILES); do \
@@ -39,7 +42,6 @@ check-users:
 	fi
 
 secrets/%pass.txt:
-	mkdir -p secrets
 	openssl rand -out $@ -base64 5
 
 up:
@@ -62,6 +64,7 @@ fclean:
 	@echo "${COLOUR_RED} Cleaning images and volumes ${COLOR_WHITE}"
 	docker compose -f $(YML_FILE) rm -sfv
 	cd && sudo rm -rf $(DATA_DIR)
+	rm -rf secrets
 
 re: 
 	@echo "${COLOUR_RED}Rebuilding images and restarting containers${COLOR_WHITE}"
