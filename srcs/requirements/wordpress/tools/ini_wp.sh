@@ -103,5 +103,5 @@ ensure_user "$WP_BASIC_USER"        author        "$WP_BASIC_PASSWORD"
 
 echo "WordPress setup sucessful"
 
-echo "Starting PHP-FPM"
+echo "Changing PID1 to Wordpress"
 exec php-fpm8.2 -F

@@ -37,5 +37,5 @@ else
 fi
 
 nginx -t
-echo "Starting Nginx"
+echo "Changing PID1 to Nginx"
 exec nginx

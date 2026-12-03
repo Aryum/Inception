@@ -44,5 +44,5 @@ echo "Shutting down setup server "
 timeout 30 env MYSQL_PWD="${ROOT_DB_PASSWORD}" mysqladmin --socket="${SOCKET}" -u root shutdown
 wait "$pid" || true
 
-echo "Starting database"
+echo "Changing PID1 to Mariadb"
 exec mysqld --user=mysql --datadir="${DB_DIR}" --socket="${SOCKET}"
